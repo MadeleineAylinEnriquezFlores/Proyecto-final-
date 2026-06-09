@@ -65,6 +65,17 @@ body {
     max-width: 550px;
     animation: aparecer 2s ease;
 }
+.hero-imagen{
+    max-width: 600px;
+    margin: auto;
+}
+
+.carousel-item img{
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
 
 @keyframes aparecer {
     from {
@@ -169,28 +180,58 @@ body {
     line-height: 1.9;
 }
 
+.estadisticas-grid{
+    display:grid;
+    grid-template-columns: repeat(2,1fr);
+    gap:20px;
+}
+
+.estadistica{
+    background:white;
+    padding:10px 25px 0px;
+    border-radius:15px;
+    text-align:center;
+    border:1px solid #b8a99a;
+    transition:.3s;
+}
+
+.estadistica:hover{
+    transform:translateY(-5px);
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+
+.estadistica h3{
+    color:#8aab96;
+    font-size:2rem;
+    margin-bottom:2px;
+}
+.estadistica p{
+    margin: 0;
+    font-size: 1rem;
+}
+
 /* ---- FILTROS ---- */
 
 
-.filtros {
+.filtros{
     padding: 40px 60px;
     border-bottom: 1px solid #d8ccc0;
 }
 
-.filtros h3 {
+.filtros h3{
     margin-bottom: 20px;
     font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
 
-.botones-filtro {
+.botones-filtro{
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
 }
 
-.botones-filtro a {
+.botones-filtro a{
     text-decoration: none;
     color: #2e2e30;
     border: 1px solid #b8a99a;
@@ -202,7 +243,7 @@ body {
     transition: 0.3s ease;
 }
 
-.botones-filtro a:hover {
+.botones-filtro a:hover{
     background-color: #8aab96;
     border-color: #8aab96;
     color: white;
@@ -211,7 +252,7 @@ body {
 /* ---- PRODUCTOS ---- */
 
 
-#Productos {
+#Productos{
     padding: 40px 60px 70px 60px;
     display: flex;
     flex-wrap: wrap;
@@ -220,32 +261,35 @@ body {
 
 /* ---- Cards ---- */
 
-.card {
+.card{
     background-color: white;
     border: 1px solid #b8a99a ;
-    border-radius: 6px ;
+    border-radius: 10px ;
     overflow: hidden;
     transition: 0.3s ease;
     width: calc(25% - 18px);
 }
 
-.card:hover {
+.card:hover{
     transform: translateY(-7px);
     box-shadow: 0px 8px 22px rgba(0, 0, 0, 0.12);
 }
 
-.card-title {
+.card-title{
     font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
     color: #2e2e30;
     letter-spacing: 1px;
+    min-height: 50px;
 }
 
-.card-text {
+.card-text{
     color: #5a5a5c;
+    min-height: 60px;
 }
+
 
 .card button,
-.card .btn {
+.card .btn{
     background-color: #2e2e30;
     color: white;
     border: none;
@@ -257,13 +301,28 @@ body {
 }
 
 .card button:hover,
-.card .btn:hover {
+.card .btn:hover{
     background-color: #8aab96;
+}
+
+.card-body{
+    display:flex;
+    flex-direction:column;
+}
+
+.card button{
+    margin-top:auto;
+}
+
+.card-img-top{
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
 }
 
 /* ---- CARRITO ---- */
 
-.carrito-panel {
+.carrito-panel{
     width: 300px;
     background-color: #faf9f7;
     padding: 24px;
@@ -275,29 +334,69 @@ body {
     box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.18);
     z-index: 999;
 }
+.item-carrito{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px solid #d8ccc0;
+}
 
-.carrito-panel h3 {
+.item-carrito span{
+    color:#2e2e30;
+    font-size:0.9rem;
+}
+
+.btn-eliminar{
+    background:#b85c5c;
+    color:white;
+    border:none;
+    padding:6px 10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.btn-eliminar:hover{
+    background:#9c4747;
+}
+
+.carrito-panel h3{
     text-align: center;
     font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
 
-.carrito-panel hr {
+.carrito-panel hr{
     margin: 14px 0;
     border-color: #b8a99a;
 }
 
-.carrito-panel h4 {
+.carrito-panel h4{
     margin-top: 15px;
     color: #5a5a5c;
 }
 
-.carrito-form {
+.carrito-form{
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+}
+#formcomprar{
+    width:100%;
+    margin-top:15px;
+    background:#2e2e30;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:6px;
+    letter-spacing:1px;
+}
+
+#formcomprar:hover{
+    background:#8aab96;
 }
 
 /* ---- FOOTER ---- */
@@ -613,6 +712,9 @@ p a:hover {
     footer {
         padding: 40px 30px;
     }
+    .card{
+        width: calc(50% - 12px);
+    }
 }
 
 @media(max-width: 600px) {
@@ -631,6 +733,9 @@ p a:hover {
     }
 
     .hero-imagen img {
+        width: 100%;
+    }
+    .card{
         width: 100%;
     }
 }
